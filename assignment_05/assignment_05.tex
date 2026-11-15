@@ -1,0 +1,558 @@
+%%% Document Setup %%%
+%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{article} % Change "article" to "report" to get rid of page number on title page
+\usepackage{amsmath,amsfonts,amsthm,amssymb}
+\usepackage{bbm}
+\usepackage{setspace}
+\usepackage{Tabbing}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{extramarks}
+\usepackage{chngpage}
+\usepackage{soul,color}
+\usepackage{comment}
+\usepackage{graphicx,float,wrapfig}
+\usepackage{array,tabularx}
+\usepackage{caption}
+\usepackage{fvextra}
+\graphicspath{{homework/}{homework/plots/}{plots/}}
+
+% Margin Adjustments
+\topmargin=-0.45in      %
+\evensidemargin=0in     %
+\oddsidemargin=0in      %
+\textwidth=6.5in        %
+\textheight=9.0in       %
+\headsep=0.25in         %
+
+% Homework Specific Information
+\newcommand{\hmwkTitle}{Assignment\ \#5\ Demosaicing}
+\newcommand{\hmwkDueDate}{TBD}
+\newcommand{\hmwkClass}{ECE\ 513\ Introductory\ Image\ Processing}
+\newcommand{\hmwkClassTime}{5:30}
+\newcommand{\hmwkClassInstructor}{Dr. McNames}
+\newcommand{\hmwkAuthorName}{David\ R.\ Biun}
+
+% Setup the header and footer
+\pagestyle{fancy}%
+\lhead{\hmwkAuthorName}%
+\chead{}%
+\rhead{\firstxmark}%
+\lfoot{\lastxmark}%
+\cfoot{}%
+\rfoot{Page\ \thepage\ of\ \pageref{LastPage}} %
+\renewcommand\headrulewidth{0.4pt}%
+\renewcommand\footrulewidth{0.4pt}%
+
+%%% Custom Commands %%%
+%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\enterProblemHeader}[1]{\nobreak\extramarks{#1}{#1 continued on next page\ldots}\nobreak%
+                                    \nobreak\extramarks{#1 (continued)}{#1 continued on next page\ldots}\nobreak}%
+\newcommand{\exitProblemHeader}[1]{\nobreak\extramarks{#1 (continued)}{#1 continued on next page\ldots}\nobreak%
+                                   \nobreak\extramarks{#1}{}\nobreak}%
+
+\newlength{\labelLength}
+\newcommand{\labelAnswer}[2]
+  {\settowidth{\labelLength}{#1}%
+   \addtolength{\labelLength}{0.25in}%
+   \changetext{}{-\labelLength}{}{}{}%
+   \noindent\fbox{\begin{minipage}[c]{\columnwidth}#2\end{minipage}}%
+   \marginpar{\fbox{#1}}%
+
+   \changetext{}{+\labelLength}{}{}{}}%
+
+\setcounter{secnumdepth}{0}
+\newcommand{\homeworkProblemName}{}%
+\newcounter{homeworkProblemCounter}%
+\newenvironment{homeworkProblem}[1][Problem \arabic{homeworkProblemCounter}]%
+  {\stepcounter{homeworkProblemCounter}%
+   \renewcommand{\homeworkProblemName}{#1}%
+   \section{\homeworkProblemName}%
+   \enterProblemHeader{\homeworkProblemName}}%
+  {\exitProblemHeader{\homeworkProblemName}}%
+
+\newcommand{\problemAnswer}[1]
+  {\noindent\fbox{\begin{minipage}[c]{\columnwidth}#1\end{minipage}}}%
+
+% Boxed like \problemAnswer, but verbatim, for pasted notebook output. It has to
+% be an environment: verbatim text cannot sit inside a macro argument.
+\DefineVerbatimEnvironment{notebookOutput}{Verbatim}
+  {frame=single, framesep=2mm, fontsize=\small, breaklines}
+
+\newcommand{\problemLAnswer}[1]
+  {\labelAnswer{\homeworkProblemName}{#1}}
+
+\newcommand{\deliverable}[1]{\par\vspace{0.5em}\noindent\textit{Deliverable: #1}\par\vspace{1em}}
+
+\newcommand{\homeworkSectionName}{}%
+\newlength{\homeworkSectionLabelLength}{}%
+\newenvironment{homeworkSection}[1]%
+  {
+   \renewcommand{\homeworkSectionName}{#1}%
+   \settowidth{\homeworkSectionLabelLength}{\homeworkSectionName}%
+   \addtolength{\homeworkSectionLabelLength}{0.25in}%
+   \changetext{}{-\homeworkSectionLabelLength}{}{}{}%
+   \subsection{\homeworkSectionName}%
+   \enterProblemHeader{\homeworkProblemName\ [\homeworkSectionName]}}%
+  {\enterProblemHeader{\homeworkProblemName}%
+
+   \changetext{}{+\homeworkSectionLabelLength}{}{}{}}%
+
+\newcommand{\sectionAnswer}[1]
+  {
+   \noindent\fbox{\begin{minipage}[c]{\columnwidth}#1\end{minipage}}%
+   \enterProblemHeader{\homeworkProblemName}\exitProblemHeader{\homeworkProblemName}%
+   \marginpar{\fbox{\homeworkSectionName}}%
+
+   }%
+
+%%% Math Macros %%%
+%%%%%%%%%%%%%%%%%%%
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\newtheorem{defn}{Definition}
+\newtheorem{assump}{Assumption}
+\newtheorem{example}{Example}
+\newtheorem{conjecture}{Conjecture}
+
+% frequently used symbols
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bS}{\mathbb{S}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\sC}{{\mathcal C}}
+\newcommand{\sD}{{\mathcal D}}
+\newcommand{\sE}{{\mathcal E}}
+\newcommand{\sF}{{\mathcal F}}
+\newcommand{\sL}{{\mathcal L}}
+\newcommand{\sH}{{\mathcal H}}
+\newcommand{\sN}{{\mathcal N}}
+\newcommand{\sO}{{\mathcal O}}
+\newcommand{\sP}{{\mathcal P}}
+\newcommand{\sR}{{\mathcal R}}
+\newcommand{\sS}{{\mathcal S}}
+\newcommand{\sU}{{\mathcal U}}
+\newcommand{\sX}{{\mathcal X}}
+\newcommand{\sY}{{\mathcal Y}}
+\newcommand{\sZ}{{\mathcal Z}}
+
+% operators
+\newcommand{\sign}{\mathop{\mathrm{sign}}}
+\newcommand{\supp}{\mathop{\mathrm{supp}}}
+\newcommand{\argmin}{\operatornamewithlimits{arg\,min}}
+\newcommand{\argmax}{\operatornamewithlimits{arg\,max}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vecop}{\operatorname{vec}}
+% \st is defined by some packages/classes; only define it if missing.
+\providecommand{\st}{\operatorname{s.t.}}
+\newcommand{\cut}{\setminus}
+\newcommand{\ind}[1]{\mathbbm{1}\left\{#1\right\}}
+\newcommand{\given}{\,|\,}
+
+% grouping operators
+\newcommand{\brac}[1]{\left[#1\right]}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\paren}[1]{\left(#1\right)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\left\langle #1,#2 \right\rangle}
+
+% code commands
+\newcommand{\matlab}{\textsc{Matlab}}
+\newcommand{\python}{\textsc{Python}}
+
+\newcommand{\maybeFigure}[2][width=\linewidth]{%
+  \IfFileExists{\detokenize{#2}}{%
+    {\centering\includegraphics[#1]{\detokenize{#2}}\par}}{%
+    \textit{Figure file missing.}}}
+
+%%% Make Title %%%
+%%%%%%%%%%%%%%%%%%
+\title{\vspace{2in}\textmd%
+{\textbf{\hmwkClass:\\%
+\hmwkTitle}}\\%
+\normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate}\\%
+\vspace{0.1in}\large{\textit{\hmwkClassInstructor}}\vspace{3in}}
+\date{}
+\author{\textbf{\hmwkAuthorName}}
+
+%%% Begin Document %%%
+%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\begin{spacing}{1.1}
+\maketitle
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+\part{Part 1: A reference you can trust}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} CFA pattern and alignment]
+    Read the CFA pattern from your file rather than assuming it is RGGB. Phones differ, and a rotated pattern will swap your red and blue channels without giving you any other sign that something is wrong. If yours isn't RGGB, offset the mosaic by one row, one column, or both so that the top left site is red.
+    \deliverable{One line giving your CFA pattern and the offset you used.}
+    \problemAnswer{
+        The CFA pattern is \textbf{RGGB} and the offset is \textbf{(0,0).} The aligned mosaic is \textbf{4020 x 6036.}
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Quarter-resolution ground truth]
+    Build a ground truth image from the mosaic. Subtract the black level, divide by the span from black up to saturation, and then take each 2 by 2 block to one pixel of a quarter resolution image, using the red site, the mean of the two green sites, and the blue site. Every pixel of that image has all three colors and none of them was interpolated.
+    \deliverable{The reference image, displayed.}
+    \problemAnswer{
+        Reference image is \textbf{2010 x 3018}, black level is 0.0 (the Nikon D5200 subtracts before writing the raw file so the darkest raw value is 0.), brightest code in frame is 13636/16383, so nothing is clipped.
+
+        \vspace{0.5em}
+        \maybeFigure[width=0.9\linewidth]{figures/a05_reference.png}
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Re-mosaic and round trip]
+    Mosaic the reference back down, so that you have a Bayer image whose correct answer you know exactly. Then confirm the round trip: re-reading the mosaic's sampled sites has to return the reference values unchanged.
+    \deliverable{The round-trip assertion, passing.}
+    \problemAnswer{
+        Reference image remosaiced from \textbf{2010 x 3018} with \textbf{6066180} sites ready back correctly (0 errors) when compared to original demosaic.
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Why not a demosaiced reference]
+    Explain why you couldn't have used a demosaiced version of the same capture as your reference instead.
+    \deliverable{Two or three sentences.}
+    \problemAnswer{
+        A quarter resolution ground truth image is the only fully measured reference image to compare. Each 2x2 block of sensors measures only 1 color per sensor. At full resolution, where each of the 4 sensors in every block translates to a pixel in the final image, only 1/3 of the image consists of physical measurements. Each pixel gets 1 color from the actual sensor, and 2 colors from an interpolation of the demosaicing algorithm. If you use that demosaiced image as a reference you are grading your algorithm against another algorithms guesses. If the two disagree you can't tell which one is wrong. By generating a quarter resolution ground truth image, each pixel's RGB values are physical measurements and not interpolations. 
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} The cost of quarter resolution]
+    Say what the quarter resolution construction costs you.
+    \deliverable{One or two sentences.}
+    \problemAnswer{
+        A quarter resolution ground truth image is not lossless, however. In turning the 2 green pixels from each 2x2 block into a single mean value, the individual green measurements are lost. So we don't know if a mean of 4000 came from two sensor values of \textbf{(3998,4002)} or \textbf{(2000,6000)}. The red and blue sensors sit diagonally to each other and were measured at different positions. Calling them one pixel quietly shift the color channels by a fraction of a pixel. The reference is fully measured, but it isn't measured at a single point. The quarter resolution image is also half the pixels in the each direction, so you can't test demosaicing at the sensor's native resolution, and the finest scene details get lost.
+    }
+\end{homeworkProblem}
+
+\newpage
+\part{Part 2: Two algorithms}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Bilinear demosaicing]
+    Implement bilinear demosaicing yourself. Interpolate each channel from its own measured neighbors, and take care at the frame border, where a pixel has fewer neighbors than it does in the middle.
+    \deliverable{Your code.}
+\begin{notebookOutput}
+def site_masks(shape):
+    """Boolean (R, G, B) masks of the measured sites in an RGGB mosaic of `shape`."""
+    rows, cols = np.indices(shape[:2])
+    r_mask = (rows % 2 == 0) & (cols % 2 == 0)
+    b_mask = (rows % 2 == 1) & (cols % 2 == 1)
+    g_mask = ~(r_mask | b_mask)
+    return r_mask, g_mask, b_mask
+
+
+def bilinear(mosaic):
+    """Bilinear demosaic of an RGGB mosaic. Returns an (H, W, 3) float image.
+
+    Each channel is interpolated from its own measured neighbors only, with the
+    border handled so edge pixels average over the neighbors they actually have.
+    """
+    mosaic = np.asarray(mosaic, dtype=float)
+    if mosaic.ndim != 2:
+        raise ValueError(f"expected a 2-D mosaic, got shape {mosaic.shape}")
+
+    r_mask, g_mask, b_mask = site_masks(mosaic.shape)
+
+    # R and B sit on a 2x2 lattice: 2 neighbors along a row or column, 4 on the
+    # diagonals. G sits on a quincunx: 4 neighbors in a plus shape.
+    k_rb = np.array([[1.0, 2.0, 1.0],
+                     [2.0, 4.0, 2.0],
+                     [1.0, 2.0, 1.0]])
+    k_g = np.array([[0.0, 1.0, 0.0],
+                    [1.0, 4.0, 1.0],
+                    [0.0, 1.0, 0.0]])
+
+    out = np.empty(mosaic.shape + (3,))
+    for c, (mask, kernel) in enumerate(((r_mask, k_rb), (g_mask, k_g), (b_mask, k_rb))):
+        weights = mask.astype(float)
+        num = _filter3x3(mosaic * weights, kernel)
+        den = _filter3x3(weights, kernel)
+        out[..., c] = np.where(mask, mosaic, num / den)
+    return out
+
+
+def _filter3x3(img, kernel):
+    """Correlate `img` with a 3x3 `kernel`, treating everything outside the image as zero."""
+    h, w = img.shape
+    padded = np.pad(img, 1)
+    result = np.zeros_like(img)
+    for dr in range(3):
+        for dc in range(3):
+            if kernel[dr, dc] != 0:
+                result += kernel[dr, dc] * padded[dr:dr + h, dc:dc + w]
+    return result
+\end{notebookOutput}
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Malvar, He and Cutler]
+    Implement Malvar, He and Cutler yourself. Start from bilinear and add the correction term for each of the eight cases in the lecture 7 table. Write it as fixed linear filters, with no branching and no per-pixel decisions, because that's the property that makes it cheap.
+    \deliverable{Your code.}
+\begin{notebookOutput}
+def mhc(mosaic):
+    """Malvar, He and Cutler demosaic of an RGGB mosaic. Returns an (H, W, 3) float image.
+
+    Fixed linear filters only: convolve with each kernel in MHC_KERNELS, then pick
+    the result per site with the masks. No per-pixel branching.
+    """
+    mosaic = np.asarray(mosaic, dtype=float)
+    if mosaic.ndim != 2:
+        raise ValueError(f"expected a 2-D mosaic, got shape {mosaic.shape}")
+
+    rows, cols = np.indices(mosaic.shape)
+    r_mask = (rows % 2 == 0) & (cols % 2 == 0)
+    b_mask = (rows % 2 == 1) & (cols % 2 == 1)
+    gr_mask = (rows % 2 == 0) & (cols % 2 == 1)  # G in a red row
+    gb_mask = (rows % 2 == 1) & (cols % 2 == 0)  # G in a blue row
+
+    # One convolution per pattern; /8 turns the integer weights into averages.
+    g_at_rb = _filter5x5(mosaic, G_AT_RB) / 8.0
+    rb_at_g_row = _filter5x5(mosaic, RB_AT_G_SAME_ROW) / 8.0
+    rb_at_g_col = _filter5x5(mosaic, RB_AT_G_SAME_COL) / 8.0
+    rb_at_br = _filter5x5(mosaic, RB_AT_BR) / 8.0
+
+    out = np.empty(mosaic.shape + (3,))
+    # R: measured / same-row at Gr / same-col at Gb / diagonals at B.
+    out[..., 0] = (r_mask * mosaic + gr_mask * rb_at_g_row
+                   + gb_mask * rb_at_g_col + b_mask * rb_at_br)
+    # G: measured at both greens; G_AT_RB at every R and B site.
+    out[..., 1] = (gr_mask | gb_mask) * mosaic + (r_mask | b_mask) * g_at_rb
+    # B: measured / same-row at Gb / same-col at Gr / diagonals at R.
+    out[..., 2] = (b_mask * mosaic + gb_mask * rb_at_g_row
+                   + gr_mask * rb_at_g_col + r_mask * rb_at_br)
+    return out
+
+
+def _filter5x5(img, kernel):
+    """Correlate `img` with a 5x5 `kernel`, reflecting at the border (lecture 7 make_figures)."""
+    h, w = img.shape
+    # numpy 'symmetric' == cv2.BORDER_REFLECT (edge pixel is mirrored).
+    padded = np.pad(img, 2, mode="symmetric")
+    result = np.zeros_like(img, dtype=float)
+    for dr in range(5):
+        for dc in range(5):
+            if kernel[dr, dc] != 0:
+                result += kernel[dr, dc] * padded[dr:dr + h, dc:dc + w]
+    return result
+\end{notebookOutput}
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} The four filter patterns]
+    The eight cases need only four filter patterns between them, because two of them are each other rotated by ninety degrees. Print the four you used.
+    \deliverable{Four arrays.}
+\begin{notebookOutput}
+G_AT_RB = np.array([
+    [ 0,  0, -1,  0,  0],
+    [ 0,  0,  2,  0,  0],
+    [-1,  2,  4,  2, -1],
+    [ 0,  0,  2,  0,  0],
+    [ 0,  0, -1,  0,  0],
+], dtype=float)
+
+RB_AT_G_SAME_ROW = np.array([
+    [ 0,  0, 0.5,  0,  0],
+    [ 0, -1,   0, -1,  0],
+    [-1,  4,   5,  4, -1],
+    [ 0, -1,   0, -1,  0],
+    [ 0,  0, 0.5,  0,  0],
+], dtype=float)
+
+RB_AT_G_SAME_COL = RB_AT_G_SAME_ROW.T  # same as rot90 for this pattern; lecture uses .T
+
+RB_AT_BR = np.array([
+    [   0,  0, -1.5,  0,    0],
+    [   0,  2,    0,  2,    0],
+    [-1.5,  0,    6,  0, -1.5],
+    [   0,  2,    0,  2,    0],
+    [   0,  0, -1.5,  0,    0],
+], dtype=float)
+
+MHC_KERNELS = {
+    "G at R or B": G_AT_RB,
+    "R/B at G, same row": RB_AT_G_SAME_ROW,
+    "R/B at G, same column": RB_AT_G_SAME_COL,
+    "R at B or B at R": RB_AT_BR,}
+\end{notebookOutput}
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Side-by-side results]
+    Show what the two algorithms produced, next to the reference.
+    \deliverable{One figure with three panels.}
+    \problemAnswer{
+        \maybeFigure[width=0.9\linewidth]{figures/a05_side_by_side.png}
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Check against the reference implementations]
+    Check both of your implementations against the reference ones in \texttt{make\_figures.py} from the lecture 7 slides, which are \texttt{bilinear\_demosaic} and \texttt{mhc\_demosaic}. That file imports \texttt{psu\_imaging.py}, so both need to be on your path; both are on Canvas in the Slides folder. They assume an RGGB mosaic, so feed them the aligned version from item 1.
+    \deliverable{The largest absolute difference between your output and theirs, for each of the two methods.}
+    \problemAnswer{
+        The largest absolute difference between my bilinear and the reference code is 0. The largest absolute difference between my MHC and the reference code is 13635.
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Explaining any disagreement]
+    If either difference is larger than floating point rounding, find out why before you go on. A disagreement at the border is a different problem from a disagreement in the middle, and it's worth separating the two.
+    \deliverable{One sentence on what caused it, or a statement that there was no disagreement.}
+    \problemAnswer{
+        There was no disagreeement with the bilinear demosaicing implementations. But between the MHC demosaicing implementations, the lecture \texttt{mhc\_demosaic} ends with \texttt{return np.clip(out, 0, 1)} which clamps values between 0 and 1 while my code returns the raw linear values (up to my maximum of 13636).
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Measured sites unchanged]
+    Both reference implementations leave the measured sites exactly as they found them. That's a property worth testing rather than trusting, and your own code should have it too.
+    \deliverable{A check that the measured sites come back unchanged, for both of your implementations.}
+    \problemAnswer{
+        A defensible check will compare each RGGB site's measured channel in the demosaiced out to the remosaiced input. Both the bilinear and MHC passed this check with a max absolute difference of 0. 
+    }
+\end{homeworkProblem}
+
+\newpage
+\part{Part 3: What the correction is worth}
+
+\noindent Don't be alarmed if the first comparison doesn't rank the two methods the way lecture 7 did. That's a real effect and not a bug in your code. Items 15 and 16 below examine this, so work through them before you go hunting.
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} PSNR, whole frame and interior]
+    Report PSNR against your reference for both methods, over the whole frame, and then again over the middle of the frame only, with a margin of a few pixels excluded on every side. State the peak value you used in the caption.
+    \deliverable{A small table of four PSNR values.}
+    \problemAnswer{
+        Peak $= 1.0$ (linear reference in $[0,1]$; same \texttt{psu.psnr} as the lecture helpers).
+        Interior excludes a margin of $4$ pixels on every side.
+        \begin{center}
+        \begin{tabular}{lcc}
+            \hline
+            method & full frame (dB) & interior (dB) \\
+            \hline
+            bilinear & 49.87 & 49.86 \\
+            MHC & 48.43 & 48.71 \\
+            \hline
+        \end{tabular}
+        \end{center}
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} What the border exclusion changed]
+    Say what the border exclusion changed, and why.
+    \deliverable{One or two sentences.}
+    \problemAnswer{
+        Border exclusion changes PSNR because demosaicing is worse at the edge of the frame than the middle, and PSNR averages squared error over every pixel you include. Near the border you don't have a full neighborhood to fill the kernel. Bilinear has fewer same-channel neighbors to average while MHC's 5x5 kernels lean on padding/reflection instead of real samples. Those edge pixels therefore tend to carry larger reconstruction error. Dropping a few pixels on the margin (4 px matches MHC's support) removes that rim from the MSE, so the reported PSNR moves towards the interior quality.
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} A quieter reference]
+    Your reference came out of a single raw frame, so it carries the sensor's noise in every pixel, and the two algorithms don't treat noise the same way. Box-average your reference down by another factor of two, which halves the noise standard deviation, mosaic that down, and run both methods again.
+    \deliverable{Two more PSNR values, for bilinear and for Malvar, He and Cutler on the quieter reference.}
+    \problemAnswer{
+        Peak $= 1.0$; quieter reference is a $2{\times}2$ box average of the original ($1004{\times}1508$).
+        Interior excludes a margin of $4$ pixels on every side.
+        \begin{center}
+        \begin{tabular}{lcc}
+            \hline
+            method & full frame (dB) & interior (dB) \\
+            \hline
+            bilinear & 52.27 & 52.27 \\
+            MHC & 51.06 & 52.26 \\
+            \hline
+        \end{tabular}
+        \end{center}
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} The gap, before and after]
+    Compare the gap between the two methods before and after, and explain what changed. Adding up the squares of the weights in your filters will tell you most of it.
+    \deliverable{Two or three sentences.}
+    \problemAnswer{
+        Gap $= \mathrm{PSNR}_\mathrm{bilinear} - \mathrm{PSNR}_\mathrm{MHC}$ (positive means bilinear ahead).
+        \begin{center}
+        \begin{tabular}{lcc}
+            \hline
+            reference & full frame (dB) & interior (dB) \\
+            \hline
+            standard & 1.44 & 1.15 \\
+            quieter & 1.21 & 0.01 \\
+            \hline
+        \end{tabular}
+        \end{center}
+        For a linear filter, output noise variance scales with $\sum_i w_i^2$.
+        The bilinear demosaicer averages neighbors so $\sum_i w_i^2$ is small ($1/N$),
+        while MHC's signed $5{\times}5$ kernels keep $\sum_i (k_i/8)^2 = \|k\|^2/64$ near $0.56$--$0.99$,
+        and pass more sensor noise into the interpolated channels.
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} An edge, magnified]
+    Now look at the images instead of the numbers. Find a near-vertical or near-horizontal edge and show a magnified crop of it from both methods and from the reference, along with the absolute error for each.
+    \deliverable{One figure of magnified crops with their error maps.}
+    \problemAnswer{
+        Crop box $(r_0,r_1,c_0,c_1) = (886, 998, 230, 342)$ on the quarter-resolution reference.
+        \maybeFigure[width=0.95\linewidth]{figures/a05_edge_crop.png}
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Where the correction doesn't help]
+    Find somewhere the gradient correction doesn't help, or makes things worse, and show it the same way. There's always somewhere.
+    \deliverable{One figure of magnified crops with their error maps.}
+    \problemAnswer{
+        Crop box $(r_0,r_1,c_0,c_1) = (1086, 1158, 1781, 1853)$ on the quarter-resolution reference.
+        \maybeFigure[width=0.95\linewidth]{figures/a05_failure_crop.png}
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} Naming the artifacts]
+    Name the artifacts you found in the last two figures, and say what kind of image content produced each one.
+    \deliverable{Two or three sentences.}
+    \problemAnswer{
+    }
+\end{homeworkProblem}
+
+\newpage
+\part{Part 4: Reflections}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} What did you learn]
+    What did you learn from this assignment?
+    \deliverable{A brief written response.}
+    \problemAnswer{
+        \begin{itemize}
+            \item I'm really starting to see how, in an ISP chain with 8-12 procedure blocks, one bad decision could really limit the effectiveness of the ISP, especially if that decision is early on. Even something that seems relatively straightfoward like demosaicing can have vastly different results depending on the content and characteristics of the image. 
+            \item I didn't really understand how to generate a quantitative metric of demosaicing performance. This might be important to justify a choice made by visual analysis, or it might be important to reaching specific goals for machine learning, computer vision goals.
+        \end{itemize}
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} What questions do you have]
+    What questions do you have for me?
+    \deliverable{A brief written response.}
+    \problemAnswer{
+        \begin{itemize}
+            \item This is making me wonder about the viability of a one size fits all ISP. And with the now ubiquity of AI, and neural nets, if a content aware ISP is the way to go. Much heavier computational load, but I imagine some YOLO models or other tools that characterize the content of an image (subject, edges, ect..) could lead to an ISP that can use different tools depending on what fits best.
+        \end{itemize} 
+    }
+\end{homeworkProblem}
+
+\begin{homeworkProblem}[\arabic{homeworkProblemCounter} On AI tools]
+    You may use AI tools without limit on this assignment. If you used them, say what you used them for and how you verified the output. Item 10 is the model for that verification. Two implementations of the same published algorithm either agree to floating point or one of them is wrong, and that's a much stronger check than looking at the picture and deciding it seems fine.
+    \deliverable{Two sentences, or a statement that you didn't use them.}
+    \problemAnswer{I used Cursor Agent to 
+        \begin{itemize}
+            \item use the assignment directions, take the assignment report latex template I created, and fill in the parts, questions, and deliverables while leaving all answer blocks blank for me to fill in myself. (reason - time saving - I already built the template with lots of customized fields, mathematical notations, formatting functions)
+            \item help organize all of my functions and scripts from project 1 into an importable library that any project or future work could call from a central location. (reason - coding help - the cursor agent is more knowledgable than me about setting up a successful custom library)
+            \item generate a quick selection tool so I could make a quick visual selection of crops for question 17 and 18.
+            \item generate a quick image explorer tool that moves both the bilinear and MHC at the same time as I explore the bilinear image.
+        \end{itemize}       
+    }
+\end{homeworkProblem}
+
+\end{spacing}
+\end{document}
