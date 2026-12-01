@@ -1,0 +1,58 @@
+{
+  "n_params": 168915,
+  "n_steps": 2000,
+  "depth": 10,
+  "channels": 48,
+  "final_loss": 2.5791534426389262e-05,
+  "train_isos": [
+    400,
+    1600,
+    6400
+  ],
+  "noise_domain": "mosaic_dn_then_isp",
+  "augment": "hflip/vflip/rot90",
+  "n_clean_images": null,
+  "clean_sources": null,
+  "eval": [
+    {
+      "burst": "burst_02_iso1600",
+      "iso": 1600,
+      "n_frames": 19,
+      "residual_in_mean_dn": 39.49014442834457,
+      "crop": [
+        768,
+        768,
+        3
+      ],
+      "psnr_noisy": 29.539224402528106,
+      "psnr_classical": 29.57988491874692,
+      "psnr_learned": 29.641889496273606,
+      "ssim_noisy": 0.8407527038798532,
+      "ssim_classical": 0.8491433340732861,
+      "ssim_learned": 0.8535419482762258,
+      "lpips_noisy": 0.13993661105632782,
+      "lpips_classical": 0.22627833485603333,
+      "lpips_learned": 0.1966981738805771
+    },
+    {
+      "burst": "burst_03_iso6400",
+      "iso": 6400,
+      "n_frames": 20,
+      "residual_in_mean_dn": 50.006446076502,
+      "crop": [
+        768,
+        768,
+        3
+      ],
+      "psnr_noisy": 27.71592562412906,
+      "psnr_classical": 28.14880906575371,
+      "psnr_learned": 28.388918967589433,
+      "ssim_noisy": 0.7233388113507296,
+      "ssim_classical": 0.8159863936378694,
+      "ssim_learned": 0.823553347657198,
+      "lpips_noisy": 0.3097747564315796,
+      "lpips_classical": 0.2985667884349823,
+      "lpips_learned": 0.24145062267780304
+    }
+  ]
+}

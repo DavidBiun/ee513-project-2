@@ -1,0 +1,17 @@
+{
+  "crop": 1024,
+  "full_pipeline_ms": [
+    342.895,
+    15.134
+  ],
+  "parts_ms": {
+    "demosaic+upstream": 205.96,
+    "denoise_bilateral": 23.97,
+    "ccm+tone+sharpen": 109.76
+  },
+  "slowest_stage_name": "demosaic+upstream",
+  "slowest_stage_fraction": [
+    0.606,
+    0.0
+  ]
+}

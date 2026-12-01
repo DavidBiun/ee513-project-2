@@ -1,0 +1,684 @@
+
+pytorch2.14.1+cu130:•É
+á
+
+input
+body.0.weight
+body.0.biasconv2dnode_conv2d"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J≠
+	namespaceü: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.0: torch.nn.modules.conv.Conv2d/conv2d: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J¥
+pkg.torch.onnx.fx_nodeô%conv2d : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%y, %p_body_0_weight, %p_body_0_bias, [1, 1], [1, 1]), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'body', 'body.0', 'conv2d']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+∫
+conv2drelu	node_relu"ReluJ≠
+	namespaceü: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.1: torch.nn.modules.activation.ReLU/relu: aten.relu.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JÉ
+pkg.torch.onnx.fx_nodei%relu : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d,), kwargs = {})J<
+pkg.torch.onnx.name_scopes['', 'body', 'body.1', 'relu']JË
+pkg.torch.onnx.stack_trace…File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ì
+
+relu
+body.2.weight
+body.2.biasconv2d_1node_conv2d_1"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†JØ
+	namespace°: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.2: torch.nn.modules.conv.Conv2d/conv2d_1: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jπ
+pkg.torch.onnx.fx_nodeû%conv2d_1 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu, %p_body_2_weight, %p_body_2_bias, [1, 1], [1, 1]), kwargs = {})J@
+pkg.torch.onnx.name_scopes"['', 'body', 'body.2', 'conv2d_1']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+»
+conv2d_1relu_1node_relu_1"ReluJØ
+	namespace°: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.3: torch.nn.modules.activation.ReLU/relu_1: aten.relu.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Já
+pkg.torch.onnx.fx_nodem%relu_1 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_1,), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'body', 'body.3', 'relu_1']JË
+pkg.torch.onnx.stack_trace…File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ó
+
+relu_1
+body.4.weight
+body.4.biasconv2d_2node_conv2d_2"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†JØ
+	namespace°: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.4: torch.nn.modules.conv.Conv2d/conv2d_2: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jª
+pkg.torch.onnx.fx_node†%conv2d_2 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_1, %p_body_4_weight, %p_body_4_bias, [1, 1], [1, 1]), kwargs = {})J@
+pkg.torch.onnx.name_scopes"['', 'body', 'body.4', 'conv2d_2']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+»
+conv2d_2relu_2node_relu_2"ReluJØ
+	namespace°: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.5: torch.nn.modules.activation.ReLU/relu_2: aten.relu.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Já
+pkg.torch.onnx.fx_nodem%relu_2 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_2,), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'body', 'body.5', 'relu_2']JË
+pkg.torch.onnx.stack_trace…File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ó
+
+relu_2
+body.6.weight
+body.6.biasconv2d_3node_conv2d_3"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†JØ
+	namespace°: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.6: torch.nn.modules.conv.Conv2d/conv2d_3: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jª
+pkg.torch.onnx.fx_node†%conv2d_3 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_2, %p_body_6_weight, %p_body_6_bias, [1, 1], [1, 1]), kwargs = {})J@
+pkg.torch.onnx.name_scopes"['', 'body', 'body.6', 'conv2d_3']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+»
+conv2d_3relu_3node_relu_3"ReluJØ
+	namespace°: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.7: torch.nn.modules.activation.ReLU/relu_3: aten.relu.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Já
+pkg.torch.onnx.fx_nodem%relu_3 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_3,), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'body', 'body.7', 'relu_3']JË
+pkg.torch.onnx.stack_trace…File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ó
+
+relu_3
+body.8.weight
+body.8.biasconv2d_4node_conv2d_4"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†JØ
+	namespace°: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.8: torch.nn.modules.conv.Conv2d/conv2d_4: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jª
+pkg.torch.onnx.fx_node†%conv2d_4 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_3, %p_body_8_weight, %p_body_8_bias, [1, 1], [1, 1]), kwargs = {})J@
+pkg.torch.onnx.name_scopes"['', 'body', 'body.8', 'conv2d_4']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+»
+conv2d_4relu_4node_relu_4"ReluJØ
+	namespace°: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.9: torch.nn.modules.activation.ReLU/relu_4: aten.relu.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Já
+pkg.torch.onnx.fx_nodem%relu_4 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_4,), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'body', 'body.9', 'relu_4']JË
+pkg.torch.onnx.stack_trace…File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ù
+
+relu_4
+body.10.weight
+body.10.biasconv2d_5node_conv2d_5"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J∞
+	namespace¢: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.10: torch.nn.modules.conv.Conv2d/conv2d_5: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']JΩ
+pkg.torch.onnx.fx_node¢%conv2d_5 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_4, %p_body_10_weight, %p_body_10_bias, [1, 1], [1, 1]), kwargs = {})JA
+pkg.torch.onnx.name_scopes#['', 'body', 'body.10', 'conv2d_5']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+ 
+conv2d_5relu_5node_relu_5"ReluJ∞
+	namespace¢: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.11: torch.nn.modules.activation.ReLU/relu_5: aten.relu.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Já
+pkg.torch.onnx.fx_nodem%relu_5 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_5,), kwargs = {})J?
+pkg.torch.onnx.name_scopes!['', 'body', 'body.11', 'relu_5']JË
+pkg.torch.onnx.stack_trace…File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ù
+
+relu_5
+body.12.weight
+body.12.biasconv2d_6node_conv2d_6"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J∞
+	namespace¢: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.12: torch.nn.modules.conv.Conv2d/conv2d_6: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']JΩ
+pkg.torch.onnx.fx_node¢%conv2d_6 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_5, %p_body_12_weight, %p_body_12_bias, [1, 1], [1, 1]), kwargs = {})JA
+pkg.torch.onnx.name_scopes#['', 'body', 'body.12', 'conv2d_6']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+ 
+conv2d_6relu_6node_relu_6"ReluJ∞
+	namespace¢: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.13: torch.nn.modules.activation.ReLU/relu_6: aten.relu.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Já
+pkg.torch.onnx.fx_nodem%relu_6 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_6,), kwargs = {})J?
+pkg.torch.onnx.name_scopes!['', 'body', 'body.13', 'relu_6']JË
+pkg.torch.onnx.stack_trace…File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ù
+
+relu_6
+body.14.weight
+body.14.biasconv2d_7node_conv2d_7"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J∞
+	namespace¢: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.14: torch.nn.modules.conv.Conv2d/conv2d_7: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']JΩ
+pkg.torch.onnx.fx_node¢%conv2d_7 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_6, %p_body_14_weight, %p_body_14_bias, [1, 1], [1, 1]), kwargs = {})JA
+pkg.torch.onnx.name_scopes#['', 'body', 'body.14', 'conv2d_7']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+ 
+conv2d_7relu_7node_relu_7"ReluJ∞
+	namespace¢: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.15: torch.nn.modules.activation.ReLU/relu_7: aten.relu.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Já
+pkg.torch.onnx.fx_nodem%relu_7 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_7,), kwargs = {})J?
+pkg.torch.onnx.name_scopes!['', 'body', 'body.15', 'relu_7']JË
+pkg.torch.onnx.stack_trace…File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ù
+
+relu_7
+body.16.weight
+body.16.biasconv2d_8node_conv2d_8"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J∞
+	namespace¢: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.16: torch.nn.modules.conv.Conv2d/conv2d_8: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']JΩ
+pkg.torch.onnx.fx_node¢%conv2d_8 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_7, %p_body_16_weight, %p_body_16_bias, [1, 1], [1, 1]), kwargs = {})JA
+pkg.torch.onnx.name_scopes#['', 'body', 'body.16', 'conv2d_8']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+ 
+conv2d_8relu_8node_relu_8"ReluJ∞
+	namespace¢: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.17: torch.nn.modules.activation.ReLU/relu_8: aten.relu.defaultJπ
+pkg.torch.onnx.class_hierarchyñ['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Já
+pkg.torch.onnx.fx_nodem%relu_8 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_8,), kwargs = {})J?
+pkg.torch.onnx.name_scopes!['', 'body', 'body.17', 'relu_8']JË
+pkg.torch.onnx.stack_trace…File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ù
+
+relu_8
+body.18.weight
+body.18.biasconv2d_9node_conv2d_9"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J∞
+	namespace¢: isp.learned.make_denoiser.<locals>.ResidualDnCNN/body: torch.nn.modules.container.Sequential/body.18: torch.nn.modules.conv.Conv2d/conv2d_9: aten.conv2d.defaultJ∑
+pkg.torch.onnx.class_hierarchyî['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']JΩ
+pkg.torch.onnx.fx_node¢%conv2d_9 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%relu_8, %p_body_18_weight, %p_body_18_bias, [1, 1], [1, 1]), kwargs = {})JA
+pkg.torch.onnx.name_scopes#['', 'body', 'body.18', 'conv2d_9']J
+pkg.torch.onnx.stack_trace—File "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "Y:\school-psu\ee513-intro_image_processing\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+»
+input
+conv2d_9outputnode_sub_56"SubJW
+	namespaceJ: isp.learned.make_denoiser.<locals>.ResidualDnCNN/sub_56: aten.sub.TensorJi
+pkg.torch.onnx.class_hierarchyG['isp.learned.make_denoiser.<locals>.ResidualDnCNN', 'aten.sub.Tensor']Jà
+pkg.torch.onnx.fx_noden%sub_56 : [num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%y, %conv2d_9), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'sub_56']Jù
+pkg.torch.onnx.stack_traceFile "Y:\school-psu\ee513-intro_image_processing\project_2\src\isp\learned.py", line 51, in forward
+    return y - self.body(y)
+main_graph*X0Bbody.0.weightj
+locationdncnn_pg.onnx.dataj
+offset0j
+length5184p*‘0Bbody.0.biasJ¿¿‰+=Â9ΩúÓÓ=v≤&æhø”ºÂÁ‰<ÀFl=‰º=Sfk=ŒaÀ<9∏Ω~ºæßJ2æ¨º‚<‹R∫=∏ı<ó57<r5æìä·;Ñ`†=KBæ:<æ∆Îà=´é<˙ª˜;æÁ√<Ï¿≤;~˝æŸÀ8¡£=€ •<ˆ#‰Ωø∆à;r¶Ω∆ÓqΩ≤*)æ—0£=LZû=‡M¸Ω2oB<)˘<=åÛëΩ¶ñ¨<‹}á=N‹â<’®P=ï∆g<¸0È=*\00Bbody.2.weightj
+locationdncnn_pg.onnx.dataj
+offset5184j
+length82944p*‘0Bbody.2.biasJ¿h»Ú<z´ºÄùπºä5;#@Òº.*=nôç=’a=j¬Ê;eH=&wáªÿa∑ºº¥<ïkªÜË;ùqí;n*ô<§å˜9{?=kﬂâºìﬂÁ<‡.Ü<ìF_=S≈◊ºË¡˜<œD«ºÆ_ÔºÂœ∫ºÍÍ€<0<
+æª¬_=—Ω‘ºnÑjΩº§ñººe∞<a =ÉL¿ª©·ñ;•!ºº"VΩ…t2ΩY&¬<G_<=≈‚ˇº≥_ÑºE=Ω%`∫º*]00Bbody.4.weightj
+locationdncnn_pg.onnx.dataj
+offset88128j
+length82944p*‘0Bbody.4.biasJ¿#ÒZ<7?Œ9nNò<?ﬂÕ<;*∏<$˜Z<[âº”£Ω„êGΩƒÃ¢;`¬&º˚≠;ó%¡<©'ö;Ï__Ωh2äΩdv<J¬;>zºì´E=É´8;(CdΩ7´ºe='óp=ÍÖ=tsˆ:V8<µ-Ω¢ï%ΩÛ?ºÓB=e„?ΩIΩ¥w–;à6<“Q¥ºÕíK=l‚ºVÙ<n3Z<Ÿ=Ωõ™®< bb=≥<t∞z<+û¨º˙U1Ω*^00Bbody.6.weightj
+locationdncnn_pg.onnx.dataj
+offset171072j
+length82944p*‘0Bbody.6.biasJ¿=ö<üS6ΩoN%=◊=◊L<,fxª∂‡qº@;QΩéCÒ;Ëy◊;Aﬂ=ñ„<3˛ªl≤ó=i#É=*ï%=ﬂRûºÑìΩÇzÈºÒia=Ê˝<ı),=(V <Kd=ú1yΩj+=ÏÅ%=UT=ˇxì<Çà∂<HÒÒ;êœ]Ω…FR<çìBΩ/”;Ω›'=™2ëºFΩnBuΩ ~_=ß◊7=ZØ<aè”ºπ®ºP9≤5∆;Ô‹ΩœLº*^00Bbody.8.weightj
+locationdncnn_pg.onnx.dataj
+offset254016j
+length82944p*‘0Bbody.8.biasJ¿è∏Ã∫ISy:Ω3¯<’ïRΩ‡»ñº~$<ì˜Ω/8§Ω4iëº?É8ΩF•∆πwßΩMsô<éö"ΩÄ∑oΩ l;ÌÿDΩu˜*=œ¬<PCvªc$@=où=›äΩPI=ë»=;<,ΩÛ-ÕºÖ≤vºhk09©:<Lß=cLÚ<FÃ∫¬èÜºY[dΩˇ©3ΩÃˇ≈∫GºÂpª<ufq:Áº©º[-ΩNª®<bÌï<ı–Ñ<\_y<ßdHΩ*_00Bbody.10.weightj
+locationdncnn_pg.onnx.dataj
+offset336960j
+length82944p*’0Bbody.10.biasJ¿ª¬Æπ∂:<˙áÍ<é LΩQ"=˚ıπ'‡Ω@gI<\qºCËqΩ ïΩº&á<†ç˘ªôª<⁄€>=}ö‰:èàüºœ∏	=%9ºsËÑ<Pè(∫ﬂ’º±™ºÚÜÌª˘!D<Ë =ˆïˆºœö∞<´Váª{[º-f\<N¶=L/KΩ}ŸΩ«G&Ω@Î§ºœÍ*Ω ¸Œº‚;ºü¢Úº—
+=ìNΩÓ#˘:_Ã<ÕZÿ9 ºîñì<LLîº*_00Bbody.12.weightj
+locationdncnn_pg.onnx.dataj
+offset419904j
+length82944p*’0Bbody.12.biasJ¿J,¨<ö|>ΩY ]Ωc‹ƒº–›çªœ√=¬Ó¢ºL⁄jº©@BΩöÕWΩU†ƒ<	›è<Œ¿Àªi∑€:˙qKΩˇWµº{*Ö<gΩπTæ<bX‚<	Î˝<Oß
+=>)∞<©ìæ;£©B<˘Ùè;©m"ªE~Jº!`t=ˆŸËºl'fΩ:∫∫‰~=Ïî≥;ÇºDΩ¬Dm<  ˆºÙ3‚;M◊ª Ü)=@î:ΩµΩ<YwÍ;b¬”<È<f#AΩƒQî<Ô1DΩ*_00Bbody.14.weightj
+locationdncnn_pg.onnx.dataj
+offset502848j
+length82944p*’0Bbody.14.biasJ¿í)UΩ°Îëº¨ <Ñb#=Ì4=øØ⁄<çÖ"ΩÉ¢Cª‰^á<6‰;˝˙Pª§}ÒªÇ£'=Õ¬UΩ∑€≈ºÙ;A÷(<X∆Ω`â<ô!=\(_<>º2<â.≤<m&=l0=xb&<ó#<·p7ΩO£àº>>;c])=úz—º@Y=S«<w§ÉºËr'=®0=õ˛=Ω8|cΩÿ´ΩÖ,=ûd(Ω!ÄºjŸªQ{Øº,G=√’2Ω*_00Bbody.16.weightj
+locationdncnn_pg.onnx.dataj
+offset585792j
+length82944p*’0Bbody.16.biasJ¿$y"<Ï=tê=Ù…OΩy&X=Ä4∞ª˜ÒÄºÛºo3º6ï<⁄ó]ΩH–˘<ø˚<\8=t‹√<WB'=øÉÌ<Lk<@ù≈ºÔœ!=[AnΩ˜Vº˜zõ<–ö=0MΩ·ø;No°ºè=ÖãΩN–º∏ﬂ∞;†@èΩlîEºçﬁrº‘nJΩ7KñΩî<ÇΩw–=£$Ωvgïº≠≥ΩùáΩ™ˇàΩ·ßéΩ$ÉΩ≠K¿;ö∑;göì<*^0Bbody.18.weightj
+locationdncnn_pg.onnx.dataj
+offset668736j
+length5184p* Bbody.18.biasJäæö<Du∏ºå‚ΩZ–
+input!
+
+
+
+height
+width"=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
+!pkg.torch.onnx.original_node_nameybô
+output!
+
+
+
+height
+width"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"+
+!pkg.torch.onnx.original_node_namesub_56j⁄
+body.0.weight
+
+0
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_body_0_weightj 
+body.0.bias
+
+
+0"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_body_0_biasj⁄
+body.2.weight
+
+0
+0
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_body_2_weightj 
+body.2.bias
+
+
+0"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_body_2_biasj⁄
+body.4.weight
+
+0
+0
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_body_4_weightj 
+body.4.bias
+
+
+0"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_body_4_biasj⁄
+body.6.weight
+
+0
+0
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_body_6_weightj 
+body.6.bias
+
+
+0"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_body_6_biasj⁄
+body.8.weight
+
+0
+0
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_body_8_weightj 
+body.8.bias
+
+
+0"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_body_8_biasj‹
+body.10.weight
+
+0
+0
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_body_10_weightjÃ
+body.10.bias
+
+
+0"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_body_10_biasj‹
+body.12.weight
+
+0
+0
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_body_12_weightjÃ
+body.12.bias
+
+
+0"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_body_12_biasj‹
+body.14.weight
+
+0
+0
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_body_14_weightjÃ
+body.14.bias
+
+
+0"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_body_14_biasj‹
+body.16.weight
+
+0
+0
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_body_16_weightjÃ
+body.16.bias
+
+
+0"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_body_16_biasj‹
+body.18.weight
+
+
+0
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_body_18_weightjÃ
+body.18.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_body_18_biasj+
+conv2d!
+
+
+0
+height
+widthj)
+relu!
+
+
+0
+height
+widthj-
+conv2d_1!
+
+
+0
+height
+widthj+
+relu_1!
+
+
+0
+height
+widthj-
+conv2d_2!
+
+
+0
+height
+widthj+
+relu_2!
+
+
+0
+height
+widthj-
+conv2d_3!
+
+
+0
+height
+widthj+
+relu_3!
+
+
+0
+height
+widthj-
+conv2d_4!
+
+
+0
+height
+widthj+
+relu_4!
+
+
+0
+height
+widthj-
+conv2d_5!
+
+
+0
+height
+widthj+
+relu_5!
+
+
+0
+height
+widthj-
+conv2d_6!
+
+
+0
+height
+widthj+
+relu_6!
+
+
+0
+height
+widthj-
+conv2d_7!
+
+
+0
+height
+widthj+
+relu_7!
+
+
+0
+height
+widthj-
+conv2d_8!
+
+
+0
+height
+widthj+
+relu_8!
+
+
+0
+height
+widthj-
+conv2d_9!
+
+
+
+height
+widthÇ¿
+0pkg.torch.export.ExportedProgram.graph_signatureã
+# inputs
+p_body_0_weight: PARAMETER target='body.0.weight'
+p_body_0_bias: PARAMETER target='body.0.bias'
+p_body_2_weight: PARAMETER target='body.2.weight'
+p_body_2_bias: PARAMETER target='body.2.bias'
+p_body_4_weight: PARAMETER target='body.4.weight'
+p_body_4_bias: PARAMETER target='body.4.bias'
+p_body_6_weight: PARAMETER target='body.6.weight'
+p_body_6_bias: PARAMETER target='body.6.bias'
+p_body_8_weight: PARAMETER target='body.8.weight'
+p_body_8_bias: PARAMETER target='body.8.bias'
+p_body_10_weight: PARAMETER target='body.10.weight'
+p_body_10_bias: PARAMETER target='body.10.bias'
+p_body_12_weight: PARAMETER target='body.12.weight'
+p_body_12_bias: PARAMETER target='body.12.bias'
+p_body_14_weight: PARAMETER target='body.14.weight'
+p_body_14_bias: PARAMETER target='body.14.bias'
+p_body_16_weight: PARAMETER target='body.16.weight'
+p_body_16_bias: PARAMETER target='body.16.bias'
+p_body_18_weight: PARAMETER target='body.18.weight'
+p_body_18_bias: PARAMETER target='body.18.bias'
+y: USER_INPUT
+
+# outputs
+sub_56: USER_OUTPUT
+Ç^
+2pkg.torch.export.ExportedProgram.range_constraints({s48: VR[0, int_oo], s77: VR[0, int_oo]}B
+ 

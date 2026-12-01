@@ -5,6 +5,9 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+*.egg-info/
+dist/
+build/
 
 # LaTeX build auxiliaries (keep PDFs)
 *.aux
@@ -16,6 +19,18 @@ venv/
 *.out
 *.bbl
 *.blg
+
+# Regenerable audit / demo dumps (scripts recreate these)
+calibration/part_a_verify/
+calibration/part_b_verify/
+calibration/part_c_verify/
+calibration/detector/
+calibration/demo/
+
+# Large optional raws (not needed for skip-train reproduce / reported metrics)
+# Bursts stay in git; detector NEFs + foliage are local-only.
+images/a05_foliage.NEF
+images/detector/
 
 # OS / editor
 .DS_Store

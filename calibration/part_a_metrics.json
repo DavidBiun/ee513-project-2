@@ -1,0 +1,139 @@
+{
+  "demosaic": {
+    "per_burst": [
+      {
+        "folder": "burst_01_iso250",
+        "n_frames": 24,
+        "median_shift_px": 0.40414398811595154,
+        "max_shift_px": 0.8997898699894877,
+        "psnr_bilinear": 60.46489370995067,
+        "psnr_mhc": 62.768201223655275,
+        "ssim_bilinear": 0.9995295652579954,
+        "ssim_mhc": 0.9997126350383274,
+        "psnr_bilinear_full": 60.245968975903814,
+        "psnr_mhc_full": 62.54634126666513,
+        "margin": 4,
+        "ref_shape": [
+          2010,
+          3018,
+          3
+        ],
+        "sigma_single_dn": 82.17198826480579,
+        "sigma_single_mad_dn": 75.78367131114626,
+        "residual_in_mean_dn": 16.77328686656179,
+        "residual_in_mean_mad_dn": 15.469277128925382,
+        "span_dn": 16383.0
+      },
+      {
+        "folder": "burst_02_iso1600",
+        "n_frames": 19,
+        "median_shift_px": 1.3441601627294375,
+        "max_shift_px": 2.086621294154785,
+        "psnr_bilinear": 53.17883087567208,
+        "psnr_mhc": 56.09330806892363,
+        "ssim_bilinear": 0.9980932244920214,
+        "ssim_mhc": 0.9988940327071739,
+        "psnr_bilinear_full": 53.18794616140277,
+        "psnr_mhc_full": 56.105449248630904,
+        "margin": 4,
+        "ref_shape": [
+          2010,
+          3018,
+          3
+        ],
+        "sigma_single_dn": 172.13354882897977,
+        "sigma_single_mad_dn": 90.1492348559156,
+        "residual_in_mean_dn": 39.49014442834457,
+        "residual_in_mean_mad_dn": 20.6816528723395,
+        "span_dn": 16383.0
+      },
+      {
+        "folder": "burst_03_iso6400",
+        "n_frames": 20,
+        "median_shift_px": 1.2413072108861392,
+        "max_shift_px": 2.1070804201590114,
+        "psnr_bilinear": 49.74807862862792,
+        "psnr_mhc": 52.03781496601343,
+        "ssim_bilinear": 0.9955071312701852,
+        "ssim_mhc": 0.9964878537162143,
+        "psnr_bilinear_full": 49.74679956796963,
+        "psnr_mhc_full": 52.01335005242555,
+        "margin": 4,
+        "ref_shape": [
+          2010,
+          3018,
+          3
+        ],
+        "sigma_single_dn": 223.63562548047227,
+        "sigma_single_mad_dn": 160.01960121875885,
+        "residual_in_mean_dn": 50.006446076502,
+        "residual_in_mean_mad_dn": 35.781470605755295,
+        "span_dn": 16383.0
+      }
+    ],
+    "demosaic_psnr_bilinear_db": [
+      54.463934404750226,
+      5.472764354707182
+    ],
+    "demosaic_psnr_mhc_db": [
+      56.96644141953078,
+      5.418216375847692
+    ],
+    "demosaic_ssim_bilinear": [
+      0.9977099736734006,
+      0.0020384196547945667
+    ],
+    "demosaic_ssim_mhc": [
+      0.9983648404872385,
+      0.0016762568264119067
+    ],
+    "n_demosaic_test_images": 3,
+    "demosaic_reference_frames_averaged": 21,
+    "residual_in_mean_dn": [
+      35.42329245713612,
+      16.98573464661155
+    ]
+  },
+  "ablation": {
+    "burst": "burst_02_iso1600",
+    "n_frames": 19,
+    "frame_index": 0,
+    "crop_size": 1024,
+    "crop_origin": [
+      200,
+      300
+    ],
+    "crop_where": "corner",
+    "psnr_correct_vs_gt_db": 17.944991429010845,
+    "stages": [
+      {
+        "name": "black level",
+        "change": "removed (divide by white only)",
+        "psnr_correct_db": 17.944991429010845,
+        "psnr_ablated_db": 17.944991429010845,
+        "psnr_cost_db": 0.0
+      },
+      {
+        "name": "white balance",
+        "change": "moved after demosaic",
+        "psnr_correct_db": 17.944991429010845,
+        "psnr_ablated_db": 17.476620000028934,
+        "psnr_cost_db": 0.46837142898191075
+      },
+      {
+        "name": "tone / gamma",
+        "change": "applied before color matrix",
+        "psnr_correct_db": 17.944991429010845,
+        "psnr_ablated_db": 13.30710568907328,
+        "psnr_cost_db": 4.637885739937564
+      },
+      {
+        "name": "lens shading",
+        "change": "removed",
+        "psnr_correct_db": 17.944991429010845,
+        "psnr_ablated_db": 16.86347272090709,
+        "psnr_cost_db": 1.0815187081037543
+      }
+    ]
+  }
+}

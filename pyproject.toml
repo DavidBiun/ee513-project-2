@@ -1,0 +1,52 @@
+[project]
+name = "ee513-project-2"
+version = "0.1.0"
+description = "EE 513 Project 2: classical + learned raw-to-RGB ISP for a Nikon D5200"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "matplotlib>=3.9",
+    "pandas>=2.2",
+    "tqdm>=4.66",
+    "opencv-contrib-python>=5.0",
+    "scikit-image>=0.24",
+    "imageio>=2.35",
+    "tifffile>=2024.8.30",
+    "pillow>=10.4",
+    "rawpy>=0.23",
+    "colour-science>=0.4.4",
+    "pytest>=8.3",
+    "torch>=2.8",
+    "torchvision>=0.23",
+    "torchmetrics>=1.4",
+    "onnx>=1.17",
+    "onnxscript>=0.2",
+    "onnxruntime-gpu>=1.19",
+    "gradio>=5.0",
+    "PyExifTool>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/isp", "src/imaging"]
+
+[tool.uv]
+link-mode = "copy"
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32'" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

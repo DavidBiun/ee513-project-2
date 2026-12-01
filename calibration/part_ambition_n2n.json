@@ -1,0 +1,82 @@
+{
+  "method": "noise2noise_real_burst_pairs",
+  "n_params": 168915,
+  "n_steps": 4000,
+  "depth": 10,
+  "channels": 48,
+  "final_loss": 0.001180852297693491,
+  "bursts": [
+    {
+      "name": "burst_02_iso1600",
+      "iso": 1600,
+      "n_frames": 19,
+      "exclude_frames": [
+        0
+      ]
+    },
+    {
+      "name": "burst_03_iso6400",
+      "iso": 6400,
+      "n_frames": 20,
+      "exclude_frames": [
+        0
+      ]
+    }
+  ],
+  "eval_frame_excluded_from_train": 0,
+  "eval": [
+    {
+      "burst": "burst_02_iso1600",
+      "iso": 1600,
+      "n_frames": 19,
+      "eval_frame": 0,
+      "crop": [
+        768,
+        768,
+        3
+      ],
+      "psnr_noisy": 29.539224402528106,
+      "psnr_classical": 29.57988491874692,
+      "psnr_supervised": 29.641889496273606,
+      "psnr_n2n": 29.571780203632436,
+      "ssim_noisy": 0.8407527038798532,
+      "ssim_classical": 0.8491433340732861,
+      "ssim_supervised": 0.8535419482762258,
+      "ssim_n2n": 0.8426911833997738,
+      "lpips_noisy": 0.13993661105632782,
+      "lpips_classical": 0.22627833485603333,
+      "lpips_supervised": 0.1966981738805771,
+      "lpips_n2n": 0.13910090923309326,
+      "delta_psnr_n2n_minus_sup_db": -0.07010929264117038
+    },
+    {
+      "burst": "burst_03_iso6400",
+      "iso": 6400,
+      "n_frames": 20,
+      "eval_frame": 0,
+      "crop": [
+        768,
+        768,
+        3
+      ],
+      "psnr_noisy": 27.71592562412906,
+      "psnr_classical": 28.14880906575371,
+      "psnr_supervised": 28.388918967589433,
+      "psnr_n2n": 27.739625439569856,
+      "ssim_noisy": 0.7233388113507296,
+      "ssim_classical": 0.8159863936378694,
+      "ssim_supervised": 0.823553347657198,
+      "ssim_n2n": 0.7259193438853563,
+      "lpips_noisy": 0.3097747564315796,
+      "lpips_classical": 0.2985667884349823,
+      "lpips_supervised": 0.24145062267780304,
+      "lpips_n2n": 0.3102540969848633,
+      "delta_psnr_n2n_minus_sup_db": -0.6492935280195766
+    }
+  ],
+  "mean_delta_psnr_n2n_minus_supervised_db": [
+    -0.3597,
+    0.4095
+  ],
+  "figure": "calibration\\n2n_vs_supervised_crop.png"
+}

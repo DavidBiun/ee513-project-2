@@ -1,0 +1,61 @@
+\documentclass[9pt]{extarticle}
+
+\usepackage[letterpaper, margin=0.45in, top=0.4in, bottom=0.4in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist{nosep, leftmargin=1.1em, topsep=0.5pt, itemsep=0.5pt}
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{3.5pt}{0.5pt}
+
+\begin{document}
+\footnotesize
+
+{\normalsize\bfseries Decisions and verification: Project 2 ISP}
+
+\section{What I decided, and what I rejected}
+\begin{itemize}
+    \item \textbf{Reuse Project~1 constants} (black 0, white 16383, XYZ CCM, $K{=}0.4423$\,DN/$e^-$, read $2.274\,e^-$). Fluorescent chart WB stays the Calibration default for chart/burst/ablation; \textbf{runtime WB = NEF as-shot gains} (rejected gray-world). ISP remains slightly warmer than the JPEG.
+    \item \textbf{Shading from \texttt{incandescent\_ref} only.} Dropped LED (round edge shadow) and fluorescent (lamp gradient); rebuilt maps. Corner ablation $0.93{\to}1.08$\,dB.
+    \item \textbf{Demosaic GT from averaged burst;} MHC default (bilinear for scoring). A05's single-frame GT inverted the ranking; averaging restores MHC $+2.5$\,dB.
+    \item \textbf{Classical denoise = bilateral;} guided $\approx$ equal, NLM worse on these crops; learned leads.
+    \item \textbf{Learned denoise:} reject green-plane AWGN. Mosaic-domain PG (Project~1 $K$/read) at ISO $\{400,1600,6400\}$, shared WB+MHC path; foliage only at ISO$\ge1600$; 10$\times$48 residual DnCNN with flips/rots (6$\times$32 left chroma grain).
+    \item \textbf{Ambition Noise2Noise:} same net on real burst pairs (no clean); ISO 1600/6400 only, eval frame~0 held out; reject ISO~250 pairs (identity attractor).
+    \item \textbf{Ablation} as $\mathrm{PSNR}(\mathrm{correct},\mathrm{GT})-\mathrm{PSNR}(\mathrm{ablated},\mathrm{GT})$, corner crop: black 0.00, shading 1.08, tone-before-CCM 4.64\,dB (keep black even at 0\,dB---D5200 already subtracts it).
+    \item \textbf{Detector ref = phone JPEG} (IoU$\ge0.5$, same class); minimal path gets sRGB gamma (linear failed for encoding, not content).
+\end{itemize}
+
+\section{How I checked the results}
+\begin{itemize}
+    \item \textbf{Tests:} CFA align, as-shot WB, black ablation arithmetic, defective fill, WB green gain, \texttt{run\_isp} smoke, remosaic round trip; A05 MHC/bilinear already matched lecture.
+    \item Darks: file black $[0,0,0,0]$, median 0\,DN. Flat audit: LED/fluorescent rejected. Stage walk-throughs under \texttt{part\_a\_verify/}.
+    \item Part~A re-merge into \texttt{results2.json}; MHC$>$bilinear on all three bursts ($54.46{\pm}5.47$ / $56.97{\pm}5.42$\,dB).
+    \item A07 N2N/ONNX: loss gap $\approx\sigma^2$; ORT max diff $<$ float32 eps. P2 N2N: matches supervised within $0.07$\,dB @ ISO~1600, identity @ 6400 ($\Delta{=}-0.65$\,dB); see \texttt{part\_ambition\_n2n.json}.
+    \item Learned beats bilateral (ISO~6400 $+0.24$\,dB); limitation crop = largest chroma residual vs burst GT. Latency: warm-up discarded; GPU null when CUDA EP fell back.
+\end{itemize}
+
+\section{Failure modes I actually found}
+\begin{itemize}
+    \item Single-frame demosaic GT inverted MHC/bilinear; RGB-domain PG lost to bilateral (fixed: mosaic PG + deeper net); center-crop hides shading cost; LED flat baked a fake shadow; fluorescent WB wrong on daylight (as-shot fix, warm residual); chart B-gain can crush blues; ORT CUDA silent CPU fallback; real-burst N2N $\approx$ identity at ISO~6400.
+\end{itemize}
+
+\section{What I am still unsure about}
+\begin{itemize}
+    \item Whether tighter registration / mosaic-domain N2N would recover the ISO~6400 match A07 saw with AWGN.
+    \item How much detector gap vs JPEG is still tone/CCM/sharpen vs ISO~6400 demosaic noise.
+    \item Multi-crop ablation uncertainties; whether a cool as-shot nudge or non-fluorescent CCM would sit closer to JPEG and scene truth.
+\end{itemize}
+
+\section{AI tools used, and what for}
+\begin{itemize}
+    \item \textbf{Cursor agent:} I actually used AI for a bit more this time. I went stage by stage with the Cursor Agent and had it build a block of code, generate the output. I would check the output and the code, and then setup a verification (if applicable) and then move on to the next stage. Without this stage by stage checking (not waiting until the end) I would have missed that the white balance step was causing issues when utilizing the LED reference, so that made me go back and check the reference and decide what I needed to do to mitigate the ref issue. Outputs from the files were written to .JSON results and referenced directly, not copied and pasted, so numbers come directly from scripts and not from a generated output. Lastly I had Cursor help me build the Gradio front end, and report outline. 
+\end{itemize}
+
+\end{document}

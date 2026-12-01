@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper, margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\graphicspath{{../calibration/}{../calibration/detector/}}
+
+\title{Project 2: A Raw-to-RGB ISP for the Nikon D5200}
+\author{David R.\ Biun\\
+EE 513 Introductory Image Processing}
+\date{}
+
+\begin{document}
+\maketitle
+\noindent{\small Repository URL: \url{https://github.com/DavidBiun/ee513-project-2}\\
+Demo video: \url{https://drive.google.com/file/d/1PzSYs1ATqo0xDaKs5DPvff3xFO40mydP/view?usp=sharing}
+
+\begin{abstract}
+\noindent
+I built a classical raw-to-RGB pipeline on the Project~1 D5200 calibration, scored demosaicing against burst-averaged remosaic ground truth, ablated three stages, trained a residual DnCNN on the measured Poisson--Gaussian noise model, exported it to ONNX, and compared three renderings of 33 everyday scenes on a pretrained detector. As an ambition check I also trained the same architecture Noise2Noise-style on real burst frame pairs (no clean target). Malvar--He--Cutler beats bilinear by about 2.5\,dB once the reference is quiet. Skipping black level costs nothing on this body; removing corner lens shading costs 1.08\,dB; putting tone before the color matrix costs 4.64\,dB. Runtime white balance uses NEF as-shot gains (fluorescent chart gains remain the calibration default). With mosaic-domain PG pairs and a lecture-sized residual DnCNN (10$\times$3$\times$3, 48\,ch), the learned denoiser beats bilateral on real bursts, especially at ISO~6400. Detector results use the camera JPEG as the agreement reference.
+\end{abstract}
+
+\section{Pipeline and calibration}
+
+The embeddable package \texttt{isp} implements, in order: defective-pixel correction from Project~1 darks, black-level normalization, per-Bayer lens shading, white balance on the mosaic, bilinear and MHC demosaic, bilateral denoise, the Project~1 XYZ matrix mapped to linear sRGB, an sRGB tone curve, and unsharp masking. White balance stays before demosaic so borrowed samples already share a white point.
+
+\textbf{Shading.} The gain map is built from the Project~1 \texttt{incandescent\_ref} white sheet only. The LED reference carries a localized round edge shadow that is not optical falloff (and would dominate a DN-weighted average because it is brighter); the fluorescent sheet has a strong lamp left/right gradient. Maps were rebuilt with \texttt{ensure\_maps(..., force=True)}.
+
+\textbf{White balance.} Chart/burst/ablation work keeps the fluorescent mid-gray gains $(1.578,1,2.961)$. Everyday NEFs use as-shot multipliers (green-normalized RGBG from rawpy); as-shot WB is the runtime default. Fixed fluorescent gains mismatched mixed and daylight detector scenes; as-shot tracks the camera JPEG much more closely, though the ISP remains slightly warmer than the JPEG.
+
+Other constants from Project~1: black $0$, white $16383$, $K=0.4423\pm0.03$\,DN/$e^-$, read noise $2.274\pm0.16\,e^-$. Sixteen dark frames confirm median 0\,DN and file black tags of zero, so black-level subtraction is a no-op on this body.
+
+\section{Demosaic against the averaged burst}
+
+Each of three bursts (ISO 250/1600/6400, $N\approx21$) was aligned, averaged, reduced to quarter-resolution RGB by $2\times2$ blocks, remosaicked, and demosaiced. Interior PSNR (4\,px margin):
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Burst & Bilinear (dB) & MHC (dB) \\
+\midrule
+ISO 250 ($N=24$) & 60.46 & 62.77 \\
+ISO 1600 ($N=19$) & 53.18 & 56.09 \\
+ISO 6400 ($N=20$) & 49.75 & 52.04 \\
+\midrule
+Mean $\pm$ sample std & $54.46\pm5.47$ & $56.97\pm5.42$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+MHC wins on every burst. Residual noise left in the mean is $35.4\pm17.0$\,DN across ISOs ($\sigma/\sqrt{N}$ from frame differences on Gr). At ISO 250 that is $\sim$17\,DN, small next to the interpolation error that sets a 60\,dB PSNR; at ISO 6400 it is larger and the demosaic scores fall with it.
+
+\section{Stage ablation}
+
+On an ISO~1600 corner crop, with the burst mean through the correct pipeline as GT and one frame as input, PSNR costs (correct minus ablated) were re-measured after the shading-map fix:
+
+\begin{center}
+\begin{tabular}{llc}
+\toprule
+Stage & Change & Cost (dB) \\
+\midrule
+Black level & removed & 0.00 \\
+Lens shading & removed & 1.08 \\
+Tone / gamma & before CCM & 4.64 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+White balance after demosaic cost 0.47\,dB on this crop. The surprise relative to lecture~7 is black level: the D5200 already subtracts black into the NEF, so the stage is a no-op. Tone-before-matrix remains expensive. Lens-shading cost rose from 0.93\,dB (LED+incandescent average) to 1.08\,dB (incandescent-only); it is still nearly invisible on a center crop.
+
+\section{Classical vs learned denoise}
+
+Training: residual RGB DnCNN (10$\times$3$\times$3, 48 channels, 168\,915 parameters, receptive field 21\,px), 2000 Adam steps, MSE, random hflip/vflip/90$^\circ$ on demosaiced patches. Synthetic pairs add Poisson--Gaussian noise on the Bayer mosaic (Project~1 $K$, read noise) at ISO $\{400,1600,6400\}$, then apply the same black/shading/WB/MHC chain used at test time. Clean sources: ISO-250 burst average at all train ISOs; foliage single frame only at ISO~$\ge 1600$. Evaluation: real single-frame vs burst-average pairs at ISO 1600 ($N{=}19$) and 6400 ($N{=}20$) on 768\,px corner crops, after demosaic into linear RGB (PSNR peak $=1$). Guided is about equal to bilateral on these crops; default NLM is worse; learned leads on PSNR, so bilateral remains the reported classical baseline.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Noisy & Bilateral & Learned \\
+\midrule
+PSNR (dB) & $28.6\pm1.3$ & $28.9\pm1.0$ & $29.0\pm0.9$ \\
+SSIM & $0.782\pm0.083$ & $0.833\pm0.023$ & $0.839\pm0.021$ \\
+LPIPS $\downarrow$ & $0.225\pm0.120$ & $0.262\pm0.051$ & $0.219\pm0.032$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Learned wins mean PSNR/SSIM and mean LPIPS over the two ISO crops; the ISO~6400 PSNR margin is about $+0.24$\,dB over bilateral. (LPIPS on the noisy input can look better than either denoiser at ISO~1600 because the burst GT still has grain; smoothing then costs perceptual distance even when PSNR rises.) Residual noise left in the eval means is $44.7\pm7.4$\,DN ($N{=}19.5$ frames on average). After the depth/width bump, no mid-tone center-tile window remains where bilateral beats learned on MSE. Figure~\ref{fig:fail} instead shows the mid-tone site with the largest chroma residual vs the burst average (shared 1--99\% stretch): the network still leaves color error a global PSNR can hide.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{denoise_failure_crop.png}
+\caption{Limitation crop (ISO 6400, mid-tone center tile, shared 1--99\% stretch): largest chroma residual vs burst GT after the deeper net; learned still beats bilateral on MSE here.}
+\label{fig:fail}
+\end{figure}
+
+\section{Ambition: Noise2Noise on real bursts}
+
+Same 10$\times$48 residual DnCNN, but the training target is a second aligned frame from the same burst after the shared mosaic$\to$linear-RGB path---no burst mean and no synthetic clean. Pairs come from the ISO~1600 and ISO~6400 bursts (4000 Adam steps; ISO~250 pairs were dropped because they pull the net toward identity). Eval frame~0 is excluded from training so the held-out noisy input is never a source. Scored against the same burst-mean crops as the supervised model.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & ISO 1600 & ISO 6400 \\
+\midrule
+Supervised PSNR (dB) & 29.64 & 28.39 \\
+Noise2Noise PSNR (dB) & 29.57 & 27.74 \\
+$\Delta$ (N2N $-$ supervised) & $-0.07$ & $-0.65$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At ISO~1600 the two methods match within a tenth of a decibel. At ISO~6400 Noise2Noise stays within $0.03$\,dB of the noisy input---essentially identity---while supervised still gains $+0.67$\,dB over noisy. Mean $\Delta$ over the two crops is $-0.36\pm0.41$\,dB. That is the opposite of Assignment~7's synthetic AWGN result, where Noise2Noise matched clean-target training to within seed noise: here the second real frame is not an independent zero-mean perturbation of a fixed scene once demosaic and residual misalignment enter, so the noisy target stops being a valid clean surrogate at high ISO. Figure~\ref{fig:n2n} shows a mid-tone crop; Noise2Noise tracks the noisy frame, supervised tracks bilateral more closely.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{n2n_vs_supervised_crop.png}
+\caption{Ambition comparison crop (shared 1--99\% stretch): Noise2Noise vs supervised on the same architecture and eval frame.}
+\label{fig:n2n}
+\end{figure}
+
+\section{Latency}
+
+ONNX Runtime, 512$\times$512, 10 timed runs after warm-up: CPU $206\pm8$\,ms for the 10-layer/48-ch export (was $\sim$39\,ms for the 6-layer/32-ch net). CUDA EP was unavailable in the measurement shell (provider fell back to CPU); GPU latency is reported as null rather than a false number. Full classical pipeline on a 1024 crop: $394\pm24$\,ms, with demosaic+upstream $\sim$76\% of the time. A phone finishes the same job in a few milliseconds with dedicated hardware and a tuned binary; the gap is software demosaic on a general CPU/GPU, Python overhead, and no ISP ASIC.
+
+\section{Detector comparison}
+
+Thirty-three NEF+JPEG scenes (20 at ISO~800, 13 at ISO~6400) were rendered three ways at a 1200\,px long side: camera JPEG, full \texttt{isp} pipeline, and a minimal path (black, shading, WB, MHC demosaic, then sRGB gamma). Full and minimal paths now take as-shot WB from each NEF. Faster R-CNN ResNet-50 FPN, confidence 0.5. Agreement is the fraction of JPEG detections matched at IoU~$\ge0.5$ and the same COCO class; the JPEG is the reference because it is what a person would view, not because it is physical ground truth.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Phone JPEG & My ISP & Minimal raw \\
+\midrule
+Detections (sum) & 325 & 315 & 283 \\
+Mean confidence & $0.77\pm0.16$ & $0.78\pm0.16$ & $0.78\pm0.15$ \\
+Agreement vs phone & --- & $0.77\pm0.26$ & $0.74\pm0.22$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With as-shot WB, the full display ISP sits between the phone JPEG and the minimal path: fewer detections than the JPEG (325 vs 315) but more than black/shading/WB/demosaic+gamma alone (283), and higher agreement than minimal ($0.77$ vs $0.74$). CCM, tone, and sharpening therefore help this detector relative to the stripped path---they pull the rendering toward the sRGB photo distribution the network was trained on---but they do not close the gap to the camera JPEG. Hard ISO~6400 scenes still drive most of the disagreement scatter.
+
+\section{What I learned}
+
+Burst-averaged demosaic GT is not optional if you want MHC to look better than bilinear. On this camera the expensive classical mistakes are tone/CCM order and (in the corner) shading, not black level. Flat-field choice matters: a contaminated LED white sheet will bake a fake shadow into every frame. Chart WB is not everyday WB---as-shot multipliers from the NEF close most of the cast vs the JPEG, with a mild warm residual left on purpose. A network trained on a noise model that matches the eval ISP path, with enough receptive field to see demosaic-correlated chroma, can beat a tuned classical filter on real pairs; diagnosing the earlier RGB-domain mismatch and the too-small 6-layer stack was the point of the Part~B redo. Real-burst Noise2Noise matches that supervised net at ISO~1600 but not at ISO~6400, where the second frame stops acting like an independent noise draw.
+
+\end{document}

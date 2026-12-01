@@ -1,0 +1,177 @@
+{
+  "_README": "EE 513 Project 2. Copy this file into your repository as results2.json and replace every value with your own measurement. Each entry marked [value, uncertainty] is a pair in the units named by the key. Use null for anything you did not measure; do not delete keys, and do not invent an uncertainty you cannot defend. Every PSNR, SSIM and perceptual score must be against the ground truth named in the matching _reference key.",
+  "camera": "AF-S DX VR Zoom-Nikkor 18-55mm f/3.5-5.6G",
+  "project1_repository_url": null,
+  "_comment_demosaic": "Ground truth is the 2x2-block quarter-resolution image, re-mosaicked, built from the AVERAGED burst rather than a single frame. A single-frame reference carries sensor noise and will rank MHC below bilinear, which is backwards. See the project page.",
+  "demosaic_reference": "2x2 block quarter resolution of the averaged burst, re-mosaicked",
+  "demosaic_reference_frames_averaged": 21,
+  "n_demosaic_test_images": 3,
+  "demosaic_psnr_bilinear_db": [
+    54.46,
+    5.47
+  ],
+  "demosaic_psnr_mhc_db": [
+    56.97,
+    5.42
+  ],
+  "demosaic_ssim_bilinear": [
+    0.9977,
+    0.002
+  ],
+  "demosaic_ssim_mhc": [
+    0.9984,
+    0.0017
+  ],
+  "_comment_ablation": "Cost in PSNR of moving or removing each stage, against the correct pipeline. Positive means the correct order is better. At least three stages.",
+  "ablation_stage_1_name": "black level",
+  "ablation_stage_1_change": "removed (divide by white only)",
+  "ablation_stage_1_psnr_cost_db": [
+    0.0,
+    0.0
+  ],
+  "ablation_stage_2_name": "lens shading",
+  "ablation_stage_2_change": "removed",
+  "ablation_stage_2_psnr_cost_db": [
+    1.08,
+    0.0
+  ],
+  "ablation_stage_3_name": "tone / gamma",
+  "ablation_stage_3_change": "applied before color matrix",
+  "ablation_stage_3_psnr_cost_db": [
+    4.64,
+    0.0
+  ],
+  "_comment_denoise": "Ground truth is the averaged burst. Report the residual noise you estimate is left in it.",
+  "denoise_reference": "mean of N aligned frames of a static scene",
+  "denoise_ground_truth_frames_averaged": 19.5,
+  "denoise_reference_residual_noise_dn": [
+    44.748,
+    7.436
+  ],
+  "denoise_test_iso": 1600,
+  "n_denoise_test_pairs": 2,
+  "denoise_psnr_noisy_db": [
+    28.628,
+    1.289
+  ],
+  "denoise_classical_method": "bilateral",
+  "denoise_psnr_classical_db": [
+    28.864,
+    1.012
+  ],
+  "denoise_ssim_classical": [
+    0.833,
+    0.023
+  ],
+  "denoise_psnr_learned_db": [
+    29.015,
+    0.886
+  ],
+  "denoise_ssim_learned": [
+    0.839,
+    0.021
+  ],
+  "perceptual_metric_name": "LPIPS",
+  "perceptual_classical": [
+    0.2624,
+    0.0511
+  ],
+  "perceptual_learned": [
+    0.2191,
+    0.0316
+  ],
+  "_comment_model": "The learned stage itself.",
+  "learned_model_architecture": "Residual DnCNN, 10x3x3, 48 ch, RGB, hflip/vflip/rot90 aug",
+  "learned_model_parameters": 168915,
+  "training_pairs_source": "mosaic PG (Project 1 K, read noise) on ISO-250 burst average; foliage only at ISO>=1600; then shared WB+MHC to linear RGB",
+  "n_training_pairs": 32000,
+  "training_noise_levels_iso": [
+    400,
+    1600,
+    6400
+  ],
+  "training_loss": "MSE",
+  "conversion_gain_used_dn_per_e": [
+    0.4423,
+    0.03
+  ],
+  "read_noise_used_e": [
+    2.274,
+    0.16
+  ],
+  "_comment_latency": "Mean over repeated runs with a spread, first run discarded.",
+  "export_format": "ONNX",
+  "latency_image_size_px": [
+    512,
+    512
+  ],
+  "latency_learned_stage_cpu_ms": [
+    205.815,
+    7.763
+  ],
+  "latency_learned_stage_gpu_ms": null,
+  "gpu_device": null,
+  "latency_full_pipeline_ms": [
+    394.274,
+    23.844
+  ],
+  "slowest_stage_name": "demosaic+upstream",
+  "slowest_stage_fraction": [
+    0.764,
+    0.0
+  ],
+  "_comment_detector": "Three pipelines, same scenes, one fixed confidence threshold. None of these is ground truth; say in the report what you used as reference.",
+  "detector_model": "torchvision fasterrcnn_resnet50_fpn (DEFAULT weights)",
+  "detector_confidence_threshold": 0.5,
+  "n_detector_scenes": 33,
+  "detections_phone_isp": 325,
+  "detections_my_isp": 315,
+  "detections_raw_minimal": 283,
+  "detector_mean_confidence_phone_isp": [
+    0.7665,
+    0.1596
+  ],
+  "detector_mean_confidence_my_isp": [
+    0.776,
+    0.1574
+  ],
+  "detector_mean_confidence_raw_minimal": [
+    0.7763,
+    0.1516
+  ],
+  "detector_agreement_my_isp_vs_phone": [
+    0.7742,
+    0.2577
+  ],
+  "detector_agreement_raw_minimal_vs_phone": [
+    0.7383,
+    0.2216
+  ],
+  "detector_agreement_definition": "fraction of phone-JPEG detections matched at IoU>=0.5 and same COCO class",
+  "denoise_ssim_noisy": [
+    0.782,
+    0.083
+  ],
+  "perceptual_noisy": [
+    0.2249,
+    0.1201
+  ],
+  "ambition_noise2noise": true,
+  "ambition_n2n_psnr_db": [
+    28.6557,
+    1.2955
+  ],
+  "ambition_n2n_ssim": [
+    0.7843,
+    0.0826
+  ],
+  "ambition_n2n_lpips": [
+    0.2247,
+    0.121
+  ],
+  "ambition_n2n_minus_supervised_psnr_db": [
+    -0.3597,
+    0.4095
+  ],
+  "ambition_n2n_note": "Same 10x48 residual DnCNN; train MSE(net(frame_i), frame_j) on real aligned high-ISO burst pairs (ISO 1600/6400, 4000 steps); eval frame 0 excluded from train; scored vs burst-mean GT like supervised."
+}
